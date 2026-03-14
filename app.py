@@ -118,7 +118,8 @@ def get_tts():
                 print(f"Warning: Error resolving model path: {e}")
             return root_path
 
-        backbone_arg = _resolve_hf_snapshot(local_backbone) if os.path.isdir(local_backbone) else "neutts-air-q4-gguf"
+        # Use full transformers model (neuphonic/neutts-air) to avoid llama-cpp build on cloud
+        backbone_arg = _resolve_hf_snapshot(local_backbone) if os.path.isdir(local_backbone) else "neuphonic/neutts-air"
         print(f"Using backbone: {backbone_arg}")
         print(f"Using codec: neuphonic/neucodec")
         if not torch.cuda.is_available():
