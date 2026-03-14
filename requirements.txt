@@ -8,3 +8,4 @@ transformers==4.56.1
 resemble-perth==1.0.1
 gradio>=5.0
 torchao==0.13.0
+llama-cpp-python
